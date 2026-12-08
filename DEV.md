@@ -137,6 +137,14 @@
 - Adaptations mobile : bibliothèques de vidéos personnelles toujours exclues de l'accueil (`homeRows`, `loadHome`) ; boutons de l'écran « Réessayer » touchables (chaque action passée à `RetryButton`).
 - Non fait (choix à confirmer par Jeff) : R8 (désactivé sur mobile, dépôt public) ; profil de démarrage (`baseline.prof`, absent sur mobile).
 
+## 1.6.7.1 : prérolls séquentiels réservés au serveur Nazgul (repris de la TV 1.9.5.7)
+
+- `PrerollFolder` (`Preroll.kt`) : les prérolls du dossier externe ne sont permis que pour le serveur dont le machineIdentifier est celui de Nazgul (`HOME_SERVER` = f7bf5d4316319edad8bc982ad828781958366abb, donné par Jeff). Identifiant plutôt que nom : un nom se change, l'identifiant non. Les amis qui utilisent Nazgul en partage gardent les prérolls.
+- `choose()` renvoie `ServerFallback` sans contacter le dossier quand le serveur choisi n'est pas Nazgul : prérolls du serveur Plex choisi (comme quand le dossier est injoignable), ou aucun.
+- `PrerollFolder.serverId` est tenu à jour par `MainActivity` à chaque composition (serveur choisi, changement de serveur compris), donc avant la construction de la file de lecture.
+- Paramètres : sur un autre serveur, le réglage « Prérolls » est grisé, affiche « Aléatoire serveur » et l'aide « Preroll aléatoire seulement. » ; l'appui long de réactivation n'existe pas dans ce cas. Aucune mention du site ni de Nazgul. Le réglage enregistré n'est pas modifié : il revient tel quel en repassant sur Nazgul.
+- Inchangés : vidéos d'intro et autres contenus du site, volume des prérolls, pause des prérolls. Pas de manuel intégré sur mobile.
+
 ---
 
 # Notes de développement (Plexiplay clone)

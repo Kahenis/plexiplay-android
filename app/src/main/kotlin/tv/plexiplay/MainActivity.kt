@@ -241,6 +241,7 @@ private fun App(
     // Heure (horloge système) du dernier chargement complet de l'accueil : évite de le recharger aussitôt après le démarrage.
     var homeLoadedAt by remember { mutableStateOf(0L) }
     val server = servers.getOrNull(serverIndex)
+    PrerollFolder.serverId = server?.clientIdentifier.orEmpty()
     // Bibliothèques de vidéos personnelles : ni résumé ni description, on lance la lecture sans passer par la fiche.
     fun openMovie(item: Metadata) {
         val sectionKey = if (item.librarySectionID > 0L) item.librarySectionID.toString() else selected
@@ -862,6 +863,7 @@ private fun App(
             if (selected == "settings") {
                 SettingsScreen(
                     settings = settings,
+                    prerollAllowed = PrerollFolder.allowed(server?.clientIdentifier.orEmpty()),
                     servers = servers,
                     serverIndex = serverIndex,
                     onChange = {

@@ -83,6 +83,7 @@ fun SettingsScreen(
     prerollVolume: Int = 75,
     accountName: String = "",
     prerollPauseUntil: Long = 0L,
+    prerollAllowed: Boolean = true,
     onPrerollPause: () -> Unit = {},
     onPrerollResume: () -> Unit = {},
     onPrerollVolume: (Int) -> Unit = {},
@@ -250,7 +251,12 @@ fun SettingsScreen(
                     Hinted("Musique de générique des fiches de saisons et d'épisodes (0 à 60 %).") {
                         Chip("Volume du générique : " + (if (themeVolume == 0) "muet" else "$themeVolume %")) { volumeOpen = true }
                     }
-                    Hinted(
+                    if (!prerollAllowed) {
+                        // Autre serveur que Nazgul : seuls les prérolls du serveur Plex sont possibles (choix enregistré conservé).
+                        Hinted("Preroll aléatoire seulement.") {
+                            Cycle("Prérolls", "Aléatoire serveur", listOf("Aléatoire serveur"), dimmed = true) { }
+                        }
+                    } else Hinted(
                         if (settings.prerollLocked) {
                             "Dossier des prérolls introuvable : les prérolls du serveur Plex sont utilisés."
                         } else {

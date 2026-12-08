@@ -18,6 +18,16 @@ internal data class RemotePreroll(val name: String, val signature: String) {
 internal object PrerollFolder {
     const val BASE = "https://guilard.com/preroll/"
 
+    /** Seul serveur Plex autorisé à recevoir les prérolls séquentiels : Nazgul (son machineIdentifier, qui ne change jamais). */
+    private const val HOME_SERVER = "f7bf5d4316319edad8bc982ad828781958366abb"
+
+    /** Identifiant du serveur choisi, tenu à jour par l'écran principal. */
+    @Volatile
+    var serverId: String = ""
+
+    /** Prérolls séquentiels permis pour le serveur choisi. Sinon : prérolls du serveur Plex, sans contacter le dossier. */
+    fun allowed(id: String = serverId): Boolean = id == HOME_SERVER
+
     /** Mémoire de cette TV (position et fichiers défectueux), donnée au démarrage de l'appli. */
     @Volatile
     var store: SessionStore? = null
@@ -78,6 +88,7 @@ internal object PrerollFolder {
      * dossier injoignable, vide ou sans fichier utilisable : prérolls du serveur pour ce film seulement, sans rien griser.
      */
     fun choose(): Choice {
+        if (!allowed()) return Choice.ServerFallback
         val s = store ?: return Choice.ServerFallback
         val (status, files) = fetch()
         if (status == Status.MISSING) {
